@@ -57,22 +57,18 @@ tags:
   <div class="ow-feed-item">
     <span class="ow-feed-name">📰 Podcast 宏观早报</span>
     <span class="ow-feed-desc">每日投研简报蒸馏</span>
-    <span class="ow-feed-status">内容筹备中</span>
   </div>
   <div class="ow-feed-item">
     <span class="ow-feed-name">📻 Podcast 宏观周报</span>
     <span class="ow-feed-desc">跨周主题与共识提炼</span>
-    <span class="ow-feed-status">内容筹备中</span>
   </div>
   <div class="ow-feed-item">
     <span class="ow-feed-name">💹 资金流与仓位周报</span>
     <span class="ow-feed-desc">市场资金流与机构仓位跟踪</span>
-    <span class="ow-feed-status">内容筹备中</span>
   </div>
   <div class="ow-feed-item">
     <span class="ow-feed-name">🟠 美股情绪周报</span>
     <span class="ow-feed-desc">散户情绪与市场定位</span>
-    <span class="ow-feed-status">内容筹备中</span>
   </div>
 </div>
 

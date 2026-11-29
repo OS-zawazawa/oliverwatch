@@ -15,7 +15,7 @@
   .page-header,
   .center > article,
   .page-footer {
-    max-width: 1080px;
+    max-width: 1280px;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
@@ -24,7 +24,7 @@
   }
 
   .center > hr {
-    max-width: 1080px;
+    max-width: 1280px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -429,19 +429,25 @@ body:not([data-slug="index"]) {
     color: var(--dark);
   }
 
-  /* 表格（矩阵专用）：紧凑、条纹、首列加粗、圆角容器 */
-  .markdown-rendered .table-container {
+  /* 表格（矩阵专用）：紧凑、条纹、首列加粗、圆角容器 + 横向滚动 */
+  .markdown-rendered .el-table {
     border: 1px solid var(--lightgray);
     border-radius: 12px;
     overflow: hidden;
     margin: 1.2rem 0;
   }
 
-  .markdown-rendered table {
+  .markdown-rendered .table-container {
+    overflow-x: auto; /* 保留 Quartz 原生横向滚动，宽表格不被裁切 */
+  }
+
+  .markdown-rendered .table-container > table {
+    margin: 0;
+    padding: 0;
     font-size: 0.78rem;
     line-height: 1.55;
     border-collapse: collapse;
-    margin: 0;
+    min-width: 100%;
   }
 
   .markdown-rendered thead th {
