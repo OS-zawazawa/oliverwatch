@@ -26,21 +26,21 @@ tags:
 
 <div class="ow-grid">
   <a class="ow-card" href="Macro/" style="--tc:#b5441f">
-    <span class="ow-badge">Daily · Weekly</span>
-    <h3>📰 宏观跟踪</h3>
-    <p class="ow-desc">Podcast 宏观早报蒸馏、市场资金流与仓位跟踪、美股情绪周报。</p>
-    <div class="ow-foot"><span class="ow-updated">Macro Tracking</span><span class="ow-go">进入 →</span></div>
+    <span class="ow-badge">Themes · Tracking</span>
+    <h3>📰 宏观主题跟踪</h3>
+    <p class="ow-desc">宏观核心主题与关键变量持续跟踪：通胀与央行政策、增长与衰退、能源与地缘冲击。</p>
+    <div class="ow-foot"><span class="ow-updated">Macro Themes</span><span class="ow-go">进入 →</span></div>
   </a>
-  <a class="ow-card" href="Market-View/" style="--tc:#1f5e4e">
-    <span class="ow-badge">Monthly</span>
-    <h3>📊 市场观点</h3>
-    <p class="ow-desc">月度市场观点综合总结：跨投行共识与分歧分析。</p>
-    <div class="ow-foot"><span class="ow-updated">Market Views</span><span class="ow-go">进入 →</span></div>
+  <a class="ow-card" href="Market-Reports/" style="--tc:#1f5e4e">
+    <span class="ow-badge">Weekly · Monthly</span>
+    <h3>📊 市场周报月报</h3>
+    <p class="ow-desc">市场资金流与仓位周报、市场观点月度综合总结：跨投行共识与分歧分析。</p>
+    <div class="ow-foot"><span class="ow-updated">Market Reports</span><span class="ow-go">进入 →</span></div>
   </a>
   <a class="ow-card" href="Topics/" style="--tc:#a9701c">
     <span class="ow-badge">Deep Dives</span>
     <h3>🎯 专题研究</h3>
-    <p class="ow-desc">固定收益跨市场主题矩阵、多策略配置框架与专题跟踪。</p>
+    <p class="ow-desc">固定收益跨市场主题矩阵、多策略配置框架与深度专题研究。</p>
     <div class="ow-foot"><span class="ow-updated">Topics</span><span class="ow-go">进入 →</span></div>
   </a>
   <a class="ow-card" href="Docs/" style="--tc:#0f2f4c">

@@ -1,13 +1,13 @@
 ---
-title: 宏观跟踪 Macro Tracking
-description: Podcast 宏观早报蒸馏、市场资金流与仓位跟踪、美股情绪周报
+title: 宏观主题跟踪
+description: 宏观核心主题与关键变量持续跟踪
 publish: true
 tags:
   - macro
 ---
 
-# 📰 宏观跟踪
+# 📰 宏观主题跟踪
 
-> Podcast 宏观早报 / 周报蒸馏、市场资金流与仓位跟踪、美股情绪周报。
+> 宏观核心主题与关键变量持续跟踪：通胀与央行政策、增长与衰退、能源与地缘冲击等。
 
 内容筹备中。
