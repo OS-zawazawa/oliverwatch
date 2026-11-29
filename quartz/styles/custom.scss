@@ -1,3 +1,358 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* ============================================================
+   1. 字体：所有英文使用 Arial Narrow（系统字体），中文回退 Noto
+   ============================================================ */
+:root {
+  --headerFont: "Arial Narrow", Arial, "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --bodyFont: "Arial Narrow", Arial, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* ============================================================
+   2. 全站（full-width 框架）：内容列宽限制 + 顶部网站栏
+   ============================================================ */
+.page[data-frame="full-width"] {
+  .page-header,
+  .center > article,
+  .page-footer {
+    max-width: 1080px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .center > hr {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 顶部网站栏：吸顶 + 毛玻璃 */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 0 1.2rem;
+    padding: 0.7rem 0;
+    gap: 1rem;
+    background: color-mix(in srgb, var(--light) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  header h1::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary) 18%, transparent);
+    margin-right: 0.55rem;
+    vertical-align: 1px;
+  }
+}
+
+/* 文章页标题：衬线中文 + 大字重 */
+h1.article-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   3. 首页（data-slug="index"）— 网页化 landing page
+   ============================================================ */
+body[data-slug="index"] {
+  /* 隐藏文档式元素（标题/元信息由 hero 承担） */
+  .page-header .popover-hint {
+    display: none;
+  }
+
+  /* ---- 3.1 深色 hero 品牌区（仿 MarketWire topbar） ---- */
+  .ow-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #171613 0%, #241f19 46%, #2c2119 100%);
+    color: #f3ede2;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow, 0 2px 4px rgba(30, 22, 10, 0.05), 0 18px 44px rgba(30, 22, 10, 0.1));
+    margin: 0.5rem 0 2.4rem;
+  }
+
+  .ow-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(760px 340px at 88% -30%, rgba(181, 68, 31, 0.42), transparent 64%),
+      radial-gradient(620px 420px at 2% 128%, rgba(31, 94, 78, 0.32), transparent 62%);
+  }
+
+  .ow-hero-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+  }
+
+  .ow-hero-inner {
+    position: relative;
+    padding: 44px 32px 38px;
+  }
+
+  .ow-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: #d9a07f;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .ow-kicker .ow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d9733a;
+    box-shadow: 0 0 0 4px rgba(217, 115, 58, 0.18);
+    flex: none;
+  }
+
+  .ow-title {
+    margin: 16px 0 0;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    color: #f7f1e4;
+  }
+
+  .ow-tagline {
+    margin: 12px 0 0;
+    color: #b9ae9d;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+
+  .ow-pills {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ow-pill {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: #ddd3c3;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+    padding: 6px 13px;
+    white-space: nowrap;
+  }
+
+  /* ---- 3.2 区块标题 ---- */
+  h2.ow-sec {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 1.16rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+  }
+
+  h2.ow-sec::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--lightgray);
+    order: 1;
+  }
+
+  /* ---- 3.3 栏目卡片 2×2 ---- */
+  .ow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .ow-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid var(--lightgray);
+    border-radius: 16px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow, 0 1px 2px rgba(30, 22, 10, 0.04), 0 8px 24px rgba(30, 22, 10, 0.06));
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--tc, var(--secondary));
+  }
+
+  .ow-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(30, 22, 10, 0.05), 0 18px 44px rgba(30, 22, 10, 0.1);
+    border-color: var(--gray);
+    text-decoration: none;
+  }
+
+  .ow-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--tc, var(--secondary));
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 3px 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .ow-card h3 {
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.005em;
+  }
+
+  .ow-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: var(--gray);
+    flex: 1;
+  }
+
+  .ow-foot {
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px dashed var(--lightgray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ow-updated {
+    font-size: 0.74rem;
+    color: var(--gray);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ow-go {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--secondary);
+    white-space: nowrap;
+  }
+
+  .ow-card:hover .ow-go {
+    text-decoration: underline;
+  }
+
+  /* ---- 3.4 报告更新流 ---- */
+  .ow-feed {
+    background: #ffffff;
+    border: 1px solid var(--lightgray);
+    border-radius: 16px;
+    box-shadow: var(--shadow, 0 1px 2px rgba(30, 22, 10, 0.04), 0 8px 24px rgba(30, 22, 10, 0.06));
+    overflow: hidden;
+  }
+
+  .ow-feed-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--lightgray);
+    font-size: 0.9rem;
+  }
+
+  .ow-feed-item:last-child {
+    border-bottom: 0;
+  }
+
+  .ow-feed-name {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .ow-feed-desc {
+    color: var(--gray);
+    font-size: 0.82rem;
+  }
+
+  .ow-feed-status {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--gray);
+    background: var(--light);
+    border: 1px solid var(--lightgray);
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  /* ---- 3.5 免责声明 ---- */
+  .ow-disclaimer {
+    margin: 2.2rem 0 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lightgray);
+    font-size: 0.78rem;
+    color: var(--gray);
+    text-align: center;
+  }
+}
+
+/* 暗色模式下卡片/流用暗面 */
+:root[saved-theme="dark"] body[data-slug="index"] {
+  .ow-card,
+  .ow-feed {
+    background: var(--light);
+    border-color: var(--lightgray);
+  }
+
+  .ow-card h3,
+  .ow-feed-name {
+    color: var(--dark);
+  }
+
+  .ow-feed-status {
+    background: var(--lightgray);
+  }
+}
