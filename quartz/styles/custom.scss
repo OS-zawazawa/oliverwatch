@@ -356,3 +356,253 @@ body[data-slug="index"] {
     background: var(--lightgray);
   }
 }
+
+/* ============================================================
+   4. 文章页 MarketWire 式排版（非首页）
+   ============================================================ */
+body:not([data-slug="index"]) {
+  /* 隐藏与 article-title 重复的正文一级标题 */
+  .markdown-rendered > .el-h1 {
+    display: none;
+  }
+
+  /* 面包屑 → kicker 风格（mono 大写字距） */
+  nav.breadcrumb-container {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 0.3rem 0 0.1rem;
+  }
+
+  nav.breadcrumb-container a {
+    font-weight: 600;
+  }
+
+  nav.breadcrumb-container a:hover {
+    color: var(--secondary);
+  }
+
+  /* 文章大标题 */
+  h1.article-title {
+    font-size: clamp(1.7rem, 4.2vw, 2.35rem);
+    line-height: 1.25;
+    margin: 0.55rem 0 0.7rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* 日期/阅读时长 → 胶囊 meta 行 */
+  p.content-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0 0 1.1rem;
+    font-size: 0.74rem;
+    color: var(--gray);
+    font-variant-numeric: tabular-nums;
+  }
+
+  p.content-meta > * {
+    border: 1px solid var(--lightgray);
+    background: color-mix(in srgb, var(--light) 60%, transparent);
+    border-radius: 999px;
+    padding: 3px 11px;
+    white-space: nowrap;
+  }
+
+  /* 正文节标题：左侧强调条 + 底部分隔线 */
+  .markdown-rendered h2 {
+    font-size: 1.22rem;
+    font-weight: 700;
+    margin-top: 2.1rem;
+    margin-bottom: 0.9rem;
+    padding: 0.35rem 0 0.45rem 0.7rem;
+    border-left: 4px solid var(--secondary);
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  .markdown-rendered h3 {
+    font-size: 1.04rem;
+    font-weight: 700;
+    margin-top: 1.6rem;
+    color: var(--dark);
+  }
+
+  /* 表格（矩阵专用）：紧凑、条纹、首列加粗、圆角容器 */
+  .markdown-rendered .table-container {
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1.2rem 0;
+  }
+
+  .markdown-rendered table {
+    font-size: 0.78rem;
+    line-height: 1.55;
+    border-collapse: collapse;
+    margin: 0;
+  }
+
+  .markdown-rendered thead th {
+    background: color-mix(in srgb, var(--light) 75%, var(--lightgray));
+    font-weight: 700;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+
+  .markdown-rendered th,
+  .markdown-rendered td {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--lightgray);
+  }
+
+  .markdown-rendered tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--light) 50%, transparent);
+  }
+
+  .markdown-rendered tbody td:first-child {
+    font-weight: 600;
+    color: var(--dark);
+    background: color-mix(in srgb, var(--light) 65%, transparent);
+  }
+
+  /* 引用块 → 卡片 */
+  .markdown-rendered blockquote {
+    border-left: 4px solid var(--tertiary);
+    background: color-mix(in srgb, var(--tertiary) 6%, transparent);
+    border-radius: 0 10px 10px 0;
+    padding: 0.7rem 1rem;
+    margin: 1.1rem 0;
+  }
+
+  /* 内部链接 */
+  .markdown-rendered a.internal {
+    color: var(--secondary);
+  }
+
+  .markdown-rendered a.internal:hover {
+    text-decoration: underline;
+  }
+
+  /* 段落节奏 */
+  .markdown-rendered p {
+    margin: 0.85rem 0;
+  }
+}
+
+/* ============================================================
+   5. 栏目页：文章列表卡片化（MarketWire 报告流风格）
+   ============================================================ */
+.page-listing > p {
+  font-size: 0.75rem;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+  margin: 1.4rem 0 0.8rem;
+}
+
+.page-listing ul.section-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-listing li.section-li {
+  list-style: none;
+}
+
+.page-listing .section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--lightgray);
+  border-radius: 14px;
+  padding: 16px 20px 15px 24px;
+  box-shadow: 0 1px 2px rgba(30, 22, 10, 0.04), 0 8px 24px rgba(30, 22, 10, 0.06);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.page-listing .section::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--tertiary);
+}
+
+.page-listing .section:hover {
+  transform: translateY(-2px);
+  border-color: var(--gray);
+  box-shadow: 0 2px 4px rgba(30, 22, 10, 0.05), 0 18px 44px rgba(30, 22, 10, 0.1);
+}
+
+.page-listing .section .meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin: 0;
+}
+
+.page-listing .section .desc {
+  margin: 0;
+}
+
+.page-listing .section .desc h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+.page-listing .section .desc a {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: -0.005em;
+}
+
+.page-listing .section .desc a:hover {
+  color: var(--secondary);
+}
+
+.page-listing .section .tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0.15rem 0 0;
+}
+
+.page-listing .section .tags li {
+  list-style: none;
+}
+
+.page-listing .section .tags a.tag-link {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--tertiary);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 9px;
+  text-decoration: none;
+}
+
+.page-listing .section .tags a.tag-link:hover {
+  background: color-mix(in srgb, var(--tertiary) 10%, transparent);
+}
+
+/* 暗色模式：列表卡片用暗面 */
+:root[saved-theme="dark"] .page-listing .section {
+  background: var(--light);
+}
